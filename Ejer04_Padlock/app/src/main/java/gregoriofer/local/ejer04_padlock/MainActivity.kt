@@ -1,6 +1,8 @@
 package gregoriofer.local.ejer04_padlock
 
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.view.inputmethod.InputBinding
 import android.widget.Button
 import android.widget.TableLayout
@@ -14,7 +16,7 @@ import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
     lateinit var binding: ActivityMainBinding
-
+    val arrayfotones = mutableListOf<Button>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -30,16 +32,16 @@ class MainActivity : AppCompatActivity() {
          *         }
          * */
 
-        val arrayfotones = mutableListOf<Button>()
-        for (i in 0..9) {
-            val boton = Button(this).apply {
-                text = i.toString()
-                setOnClickListener {
-                    appendearContraseña(text.toString())
-                }
+        binding.checkBox.setOnCheckedChangeListener { _, bool ->
+             binding.editTextTextPassword.transformationMethod = if (bool) {
+                 HideReturnsTransformationMethod.getInstance()
+            } else {
+                 PasswordTransformationMethod.getInstance()
             }
-            arrayfotones.add(boton)
+            binding.editTextTextPassword.setSelection( binding.editTextTextPassword.text.length)
         }
+
+        barajarBotones()
 
         val fila1 = TableRow(this).apply {
             layoutParams = TableLayout.LayoutParams(
@@ -73,8 +75,23 @@ class MainActivity : AppCompatActivity() {
         binding.TableBotonera.addView(fila2)
 
     }
+    
     fun appendearContraseña(numeroPulsado: String) {
         val contraseñaActual = binding.editTextTextPassword.text.toString() + numeroPulsado
         binding.editTextTextPassword.setText(contraseñaActual)
+    }
+    fun barajarBotones(): Unit {
+
+        for (i in 0..9) {
+            val boton = Button(this).apply {
+                //Aplica esas propiedades
+                text = i.toString()
+                setOnClickListener {
+                    appendearContraseña(text.toString())
+                    barajarBotones()
+                }
+            }
+            arrayfotones.add(boton)
+        }
     }
 }
