@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Ejer04_Padlock</string>
+    <string name="contra">introduce la contraseña numerica\n\n</string>
+</resources>
