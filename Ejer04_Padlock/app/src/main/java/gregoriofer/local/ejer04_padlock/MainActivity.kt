@@ -75,7 +75,7 @@ class MainActivity : AppCompatActivity() {
         binding.TableBotonera.addView(fila2)
 
     }
-    
+
     fun appendearContraseña(numeroPulsado: String) {
         val contraseñaActual = binding.editTextTextPassword.text.toString() + numeroPulsado
         binding.editTextTextPassword.setText(contraseñaActual)
