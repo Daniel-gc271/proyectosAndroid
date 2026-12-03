@@ -11,13 +11,12 @@ import androidx.core.view.WindowInsetsCompat
 import gregoriofer.local.ejer08_marcadorbasket.databinding.ActivityMainBinding
 
 
-class MainActivity : AppCompatActivity() {
+   class MainActivity : AppCompatActivity() {
     lateinit var binding: ActivityMainBinding
     var dorsalAnotadorL: Int? = null
     var dorsalAnotadorV: Int? = null
     private var dorsalAnotador: Int? = null
 
-    // Contadores para los puntos de cada equipo
     var puntosLocal: Int = 0
     var puntosVisitante: Int = 0
 
@@ -27,47 +26,55 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Listener para el equipo Local: lee el texto del botón y lo suma
+        // Listener Local: guarda dorsal y suma 1, 2 o 3 según el RadioButton activo
         val listenerLocal = View.OnClickListener { vista ->
             val boton = vista as Button
-            val valor = boton.text.toString().toIntOrNull() ?: 0
-            puntosLocal += valor
-            // Ejemplo de uso: actualizar un TextView si lo tienes en tu XML
-            // binding.tvPuntosLocal.text = puntosLocal.toString()
+            dorsalAnotadorL = boton.text.toString().toIntOrNull()
+            dorsalAnotador = dorsalAnotadorL
+
+            puntosLocal += obtenerPuntosSeleccionados()
+            binding.tvPuntosLocal.text = "Puntos Local: $puntosLocal"
         }
 
-        // 2. Listener para el equipo Visitante: lee el texto del botón y lo suma
+        // Listener Visitante: guarda dorsal y suma 1, 2 o 3 según el RadioButton activo
         val listenerVisitante = View.OnClickListener { vista ->
             val boton = vista as Button
-            val valor = boton.text.toString().toIntOrNull() ?: 0
-            puntosVisitante += valor
-            // binding.tvPuntosVisitante.text = puntosVisitante.toString()
+            dorsalAnotadorV = boton.text.toString().toIntOrNull()
+            dorsalAnotador = dorsalAnotadorV
+
+            puntosVisitante += obtenerPuntosSeleccionados()
+            binding.tvPuntosVisitante.text = "Puntos Visitante: $puntosVisitante"
         }
 
-        // Generamos las dos listas de 14 botones
+        // Creación de los 14 botones por equipo
         val botonesLocal = ponerBotones(14, listenerLocal)
         val botonesVisitante = ponerBotones(14, listenerVisitante)
 
-        // Construimos las 2 filas con 15 columnas (1 Label + 14 Botones)
-        val filaLocal = crearFilaTabla("Local", botonesLocal)
-        val filaVisitante = crearFilaTabla("Visitante", botonesVisitante)
+        // Creación de las 2 filas con 15 columnas (1 Label + 14 Botones)
+        binding.tablaPuntos.addView(crearFilaTabla("Local", botonesLocal))
+        binding.tablaPuntos.addView(crearFilaTabla("Visitante", botonesVisitante))
+    }
 
-        // Añadimos ambas filas al TableLayout de tu XML (asegúrate de darle el id 'tablaPuntos')
-        binding.tablaPuntos.addView(filaLocal)
-        binding.tablaPuntos.addView(filaVisitante)
+    private fun obtenerPuntosSeleccionados(): Int {
+        return when (binding.rgTipoPunto.checkedRadioButtonId) {
+            R.id.rbTiroLibre -> 1
+            R.id.rbCanasta -> 2
+            R.id.rbTriple -> 3
+            else -> 0
+        }
     }
 
     private fun crearFilaTabla(etiqueta: String, botones: List<Button>): TableRow {
         val fila = TableRow(this)
 
-        // Columna 1: Label del equipo
+        // Columna 1: Label
         val label = TextView(this).apply {
             text = etiqueta
             setPadding(16, 8, 16, 8)
         }
         fila.addView(label)
 
-        // Columnas 2 a 15: Los 14 botones
+        // Columnas 2 a 15: Botones
         for (boton in botones) {
             fila.addView(boton)
         }
@@ -80,10 +87,8 @@ class MainActivity : AppCompatActivity() {
         for (i in 1..cantBtn) {
             val boton = Button(this).apply {
                 text = "$i"
-                // Se pasa el listener directamente como parámetro, no dentro de { }
                 setOnClickListener(listener)
             }
-            // Es necesario añadir el botón creado a la lista antes de devolverla
             listaBotones.add(boton)
         }
         return listaBotones
