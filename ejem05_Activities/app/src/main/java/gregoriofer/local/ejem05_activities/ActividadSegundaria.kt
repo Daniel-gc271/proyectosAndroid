@@ -4,6 +4,7 @@ import android.os.Bundle
 
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import gregoriofer.local.ejem05_activities.databinding.ActivityActividadSegundariaBinding
 
 
@@ -21,6 +22,14 @@ class ActividadSegundaria : AppCompatActivity() {
             insets
         }
         */
+        var  datoPasado = intent.getStringExtra("datoEnviado")
+        val bundleRecibido = intent.getBundleExtra("datosBundle")
+        datoPasado = bundleRecibido?.getString("datoEnviado")
 
+
+        Snackbar.make(binding.root,"Dato recibido: ${datoPasado}", Snackbar.LENGTH_SHORT).show()
+        binding.btnFinalizarActivity2.setOnClickListener {
+            finish()
+        }
     }
 }

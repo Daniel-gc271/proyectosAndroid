@@ -58,6 +58,16 @@ class MainActivity : AppCompatActivity() {
             Log.d("Depurando", elemento.toString())
 
         }
+       binding.spinner2.onItemClickListener =object : AdapterView.OnItemClickListener {
+            override fun onItemClick(
+                parent: AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                TODO("Not yet implemented")
+            }
+        }
         binding.spinner2.onItemSelectedListener =  object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 elemento = parent?.getItemAtPosition(position) as? Registro

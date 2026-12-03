@@ -29,12 +29,25 @@ class MainActivity : AppCompatActivity() {
         */
         binding.button2.setOnClickListener {
             val texto: String = binding.tietTextoEnviar.text.toString()
-            Toast.makeText(this, "Dato enviado: $texto", Toast.LENGTH_SHORT).show()
-            Snackbar.make(binding.root, "Dato enviado: $texto", Toast.LENGTH_SHORT).show()
+            // Toast.makeText(this, "Dato enviado: $texto", Toast.LENGTH_SHORT).show()
+            // Snackbar.make(binding.root, "Dato enviado: $texto", Toast.LENGTH_SHORT).show()
             Log.d("Depurando", texto)
             intent= Intent(this, ActividadSegundaria::class.java)
-            intent.putExtra("datoEnviado", texto)
-            startActivity(intent)
+
+            val intent1 = Intent(this, ActividadSegundaria::class.java)
+            intent1.putExtra("datoEnviado", texto) // Clave: "datoEnviado", Valor: texto
+            startActivity(intent1)
+
+
+            val intent2 = Intent(this, ActividadSegundaria::class.java)
+            val informacion = Bundle()
+
+            informacion.putString("datoEnviado", texto) // Se guarda el dato en el Bundle
+            intent2.putExtra("datosBundle", informacion) // Se mete el Bundle en el Intent
+
+            startActivity(intent2)
+
+
         }
     }
 }
