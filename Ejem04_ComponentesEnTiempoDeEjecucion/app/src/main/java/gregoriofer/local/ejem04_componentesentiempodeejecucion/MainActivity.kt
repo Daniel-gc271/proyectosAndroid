@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         val editText: EditText = EditText(this)
         editText.hint ="Editame"
         binding.llPrincipal.addView(editText)
+
         /*
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
