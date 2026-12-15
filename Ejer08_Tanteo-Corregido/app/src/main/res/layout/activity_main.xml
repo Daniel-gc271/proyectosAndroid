@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/llPrincipal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tvMarcador"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Local:0Visitante:0" />
+
+    <LinearLayout
+        android:id="@+id/llLocales"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Locales" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llVisitantes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Visitantes:" />
+    </LinearLayout>
+
+    <RadioGroup
+        android:id="@+id/rgPuntos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/rbTiroLibre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Tiro libre" />
+
+        <RadioButton
+            android:id="@+id/rbCanasta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Canasta" />
+
+        <RadioButton
+            android:id="@+id/rbTriple"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Triple" />
+    </RadioGroup>
+</LinearLayout>

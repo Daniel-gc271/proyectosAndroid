@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ejer06_Cafetera</string>
+    <array name="tipos_cafe">
+        <item>solo</item>
+        <item>con leche</item>
+        <item>cortado</item>
+    </array>
+</resources>
