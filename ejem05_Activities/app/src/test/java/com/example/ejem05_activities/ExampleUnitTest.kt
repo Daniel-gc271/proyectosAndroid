@@ -1,4 +1,4 @@
-package gregoriofer.local.ejem05_activities
+package com.example.ejem05_activities
 
 import org.junit.Test
 

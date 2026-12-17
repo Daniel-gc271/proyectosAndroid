@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "gregoriofer.local.ejem05_activities"
+    namespace = "com.example.ejem05_activities"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "gregoriofer.local.ejem05_activities"
+        applicationId = "com.example.ejem05_activities"
         minSdk = 33
         targetSdk = 36
         versionCode = 1
@@ -27,13 +27,13 @@ android {
             }
         }
     }
-    buildFeatures {
-        dataBinding=true
-        viewBinding = true
-    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        viewBinding = true
+        dataBinding = true
     }
 }
 

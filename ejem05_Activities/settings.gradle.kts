@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ejem05_Activities"
+rootProject.name = "Ejem05_Activities"
 include(":app")
- 

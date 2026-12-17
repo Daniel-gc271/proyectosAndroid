@@ -1,37 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:fitsSystemWindows="true"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
     <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
+        android:id="@+id/tv_dato"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:elegantTextHeight="false"
-        android:text="TextView"
-        android:textSize="48sp" />
+        android:padding="10dp"
+        android:text="Hello World!"
+        android:textSize="34sp" />
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_datoEnviar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="10dp">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/tietTextoEnviar"
+            android:id="@+id/tietDatoEnviar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="hint" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <Button
-        android:id="@+id/button2"
+        android:id="@+id/bEnviar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Button" />
+        android:padding="10dp"
+        android:text="Enviar normal" />
+
+    <Button
+        android:id="@+id/bRecuperarDatos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enviar para recibir datos" />
 
 </LinearLayout>
